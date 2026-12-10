@@ -58,4 +58,9 @@ export const api = {
   getStockAlerts: () => request("/stock-alerts"),
   addStockAlert: (productId) => request(`/stock-alerts/${productId}`, { method: "POST" }),
   removeStockAlert: (productId) => request(`/stock-alerts/${productId}`, { method: "DELETE" }),
+
+  getReviews: (productId) => request(`/reviews/${productId}`),
+  canReview: (productId) => request(`/reviews/${productId}/can-review`),
+  addReview: (productId, body) =>
+    request(`/reviews/${productId}`, { method: "POST", body: JSON.stringify(body) }),
 };

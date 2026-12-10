@@ -3,6 +3,17 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../services/api";
 import { useCart } from "../context/CartContext";
 
+function Stars({ value }) {
+  const full = Math.round(value || 0);
+  return (
+    <span className="rv-stars" aria-label={`${value} out of 5`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <span key={n} className={n <= full ? "on" : ""}>★</span>
+      ))}
+    </span>
+  );
+}
+
 export default function ProductDetails() {
   const params = useParams();
   const idOrSlug = params.slug || params.id || params.idOrSlug;
@@ -15,6 +26,14 @@ export default function ProductDetails() {
   const [activeImg, setActiveImg] = useState(0);
   const [notice, setNotice] = useState("");
   const [noticeType, setNoticeType] = useState("ok");
+
+  const [reviews, setReviews] = useState([]);
+  const [canReview, setCanReview] = useState(false);
+  const [myRating, setMyRating] = useState(0);
+  const [myComment, setMyComment] = useState("");
+  const [rvMsg, setRvMsg] = useState("");
+  const [rvErr, setRvErr] = useState(false);
+  const [rvSaving, setRvSaving] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -35,6 +54,33 @@ export default function ProductDetails() {
     };
   }, [idOrSlug]);
 
+  const productId = product?._id;
+
+  useEffect(() => {
+    if (!productId) return;
+    let cancelled = false;
+    setRvMsg("");
+    api.getReviews(productId)
+      .then((d) => !cancelled && setReviews(d.reviews || []))
+      .catch(() => {});
+    api.canReview(productId)
+      .then((d) => {
+        if (cancelled) return;
+        setCanReview(!!d.canReview);
+        if (d.myReview) {
+          setMyRating(d.myReview.rating);
+          setMyComment(d.myReview.comment);
+        } else {
+          setMyRating(0);
+          setMyComment("");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [productId]);
+
   if (loading) return <div className="container state-box">Loading product...</div>;
 
   if (error || !product)
@@ -50,6 +96,10 @@ export default function ProductDetails() {
   const maxQty = Math.min(product.stock || 1, 10);
   const wished = isWished(product._id);
   const reminded = hasAlert(product._id);
+
+  const avg = reviews.length
+    ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10
+    : 0;
 
   const showNotice = (text, type = "ok") => {
     setNotice(text);
@@ -87,6 +137,27 @@ export default function ProductDetails() {
     }
   };
 
+  const submitReview = async (e) => {
+    e.preventDefault();
+    setRvMsg("");
+    setRvErr(false);
+    if (!myRating) {
+      setRvErr(true);
+      return setRvMsg("Please choose a star rating.");
+    }
+    setRvSaving(true);
+    try {
+      const d = await api.addReview(product._id, { rating: myRating, comment: myComment });
+      setReviews(d.reviews || []);
+      setRvMsg(d.message || "Thanks for your review!");
+    } catch (err) {
+      setRvErr(true);
+      setRvMsg(err.message || "Could not save your review.");
+    } finally {
+      setRvSaving(false);
+    }
+  };
+
   return (
     <div className="container pd-page">
       <nav className="pd-crumbs">
@@ -109,7 +180,8 @@ export default function ProductDetails() {
           {product.isMysteryJar && <span className="pd-tag">Mystery Jar</span>}
           <h1>{product.name}</h1>
           <div className="pd-rating">
-            ★ {product.rating || 0} <span>({product.numReviews || 0} reviews)</span>
+            ★ {reviews.length ? avg : product.rating || 0}{" "}
+            <span>({reviews.length || product.numReviews || 0} reviews)</span>
           </div>
           <div className="pd-price">₹{product.price}</div>
 
@@ -160,7 +232,60 @@ export default function ProductDetails() {
 
       <section className="pd-reviews">
         <h2>Customer Reviews</h2>
-        <p>No reviews yet. Reviews will be available soon.</p>
+
+        {reviews.length > 0 && (
+          <div className="rv-summary">
+            <strong>{avg}</strong> <Stars value={avg} /> <span>based on {reviews.length} review(s)</span>
+          </div>
+        )}
+
+        {canReview ? (
+          <form className="rv-form" onSubmit={submitReview}>
+            <h3>Write a review</h3>
+            <div className="rv-picker">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  className={n <= myRating ? "on" : ""}
+                  onClick={() => setMyRating(n)}
+                  aria-label={`${n} star`}
+                >
+                  ★
+                </button>
+              ))}
+            </div>
+            <textarea
+              rows={3}
+              maxLength={500}
+              placeholder="Share your experience (3 to 500 characters)"
+              value={myComment}
+              onChange={(e) => setMyComment(e.target.value)}
+              required
+            />
+            <button type="submit" className="btn-primary" disabled={rvSaving}>
+              {rvSaving ? "Saving..." : "Submit review"}
+            </button>
+            {rvMsg && <p className={`rv-msg ${rvErr ? "err" : ""}`}>{rvMsg}</p>}
+          </form>
+        ) : (
+          <p className="rv-note">Only customers who ordered this product can write a review.</p>
+        )}
+
+        {reviews.length === 0 ? (
+          <p>No reviews yet.</p>
+        ) : (
+          reviews.map((r) => (
+            <div className="rv-item" key={r._id}>
+              <div className="rv-head">
+                <strong>{r.userName}</strong>
+                <Stars value={r.rating} />
+                <span className="rv-date">{new Date(r.createdAt).toLocaleDateString("en-IN")}</span>
+              </div>
+              <p>{r.comment}</p>
+            </div>
+          ))
+        )}
       </section>
     </div>
   );

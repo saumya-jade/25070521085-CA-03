@@ -332,3 +332,21 @@ img { max-width: 100%; display: block; }
 .gift-to { font-weight: 600; }
 .gift-text { font-style: italic; margin: 8px 0; white-space: pre-wrap; word-break: break-word; }
 .gift-from { text-align: right; color: #9a7b6c; }
+/* Reviews */
+.rv-stars span { color: #d9ccc4; font-size: 1rem; }
+.rv-stars span.on { color: #e8a33d; }
+.rv-summary { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: #6b4f45; }
+.rv-form { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(107, 79, 69, 0.08); display: flex; flex-direction: column; gap: 10px; }
+.rv-form h3 { margin: 0; }
+.rv-form textarea { padding: 10px 12px; border: 1px solid #e6d8d0; border-radius: 10px; font-family: inherit; background: #fffaf6; resize: vertical; }
+.rv-form .btn-primary { align-self: flex-start; }
+.rv-picker { display: flex; gap: 4px; }
+.rv-picker button { background: none; border: none; font-size: 1.8rem; color: #d9ccc4; cursor: pointer; padding: 0 2px; }
+.rv-picker button.on { color: #e8a33d; }
+.rv-msg { margin: 0; color: #2d6a3e; font-size: 0.9rem; }
+.rv-msg.err { color: #b3415a; }
+.rv-note { color: #8a7468; background: #f6efe9; padding: 10px 14px; border-radius: 10px; }
+.rv-item { background: #fff; border-radius: 14px; padding: 12px 16px; margin-top: 12px; box-shadow: 0 2px 8px rgba(107, 79, 69, 0.06); }
+.rv-item p { margin: 6px 0 0; }
+.rv-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rv-date { color: #a39084; font-size: 0.8rem; margin-left: auto; }
