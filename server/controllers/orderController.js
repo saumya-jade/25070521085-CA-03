@@ -7,9 +7,12 @@ const SHIPPING_FEE = 49;
 
 const required = ["fullName", "phone", "line1", "city", "state", "pincode"];
 
+const clean = (v, max) => String(v || "").trim().slice(0, max);
+
 exports.placeOrder = async (req, res) => {
   try {
     const a = req.body.shippingAddress || {};
+    const g = req.body.giftMessage || {};
     const paymentMethod = req.body.paymentMethod === "UPI_DEMO" ? "UPI_DEMO" : "COD";
 
     for (const f of required) {
@@ -22,6 +25,9 @@ exports.placeOrder = async (req, res) => {
     }
     if (!/^\d{6}$/.test(String(a.pincode).trim())) {
       return res.status(400).json({ success: false, message: "Enter a valid 6-digit pincode." });
+    }
+    if (String(g.text || "").trim().length > 200) {
+      return res.status(400).json({ success: false, message: "Gift message can be at most 200 characters." });
     }
 
     const cart = await Cart.findOne({ user: req.user._id });
@@ -77,6 +83,11 @@ exports.placeOrder = async (req, res) => {
         city: String(a.city).trim(),
         state: String(a.state).trim(),
         pincode: String(a.pincode).trim(),
+      },
+      giftMessage: {
+        to: clean(g.to, 60),
+        from: clean(g.from, 60),
+        text: clean(g.text, 200),
       },
       paymentMethod,
       paymentStatus: paymentMethod === "UPI_DEMO" ? "Demo Paid" : "Pay on delivery",

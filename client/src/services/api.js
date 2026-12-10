@@ -50,8 +50,8 @@ export const api = {
   addToWishlist: (productId) => request(`/wishlist/${productId}`, { method: "POST" }),
   removeFromWishlist: (productId) => request(`/wishlist/${productId}`, { method: "DELETE" }),
 
-  placeOrder: (shippingAddress, paymentMethod = "COD") =>
-    request("/orders", { method: "POST", body: JSON.stringify({ shippingAddress, paymentMethod }) }),
+  placeOrder: (shippingAddress, paymentMethod = "COD", giftMessage = {}) =>
+    request("/orders", { method: "POST", body: JSON.stringify({ shippingAddress, paymentMethod, giftMessage }) }),
   getOrders: () => request("/orders"),
   getOrder: (id) => request(`/orders/${id}`),
 

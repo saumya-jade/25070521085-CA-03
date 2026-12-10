@@ -25,6 +25,11 @@ const orderSchema = new mongoose.Schema(
       state: { type: String, required: true, trim: true },
       pincode: { type: String, required: true, trim: true },
     },
+    giftMessage: {
+      to: { type: String, trim: true, maxlength: 60, default: "" },
+      from: { type: String, trim: true, maxlength: 60, default: "" },
+      text: { type: String, trim: true, maxlength: 200, default: "" },
+    },
     paymentMethod: { type: String, enum: ["COD", "UPI_DEMO"], default: "COD" },
     paymentStatus: { type: String, enum: ["Pay on delivery", "Demo Paid"], default: "Pay on delivery" },
     itemsTotal: { type: Number, required: true },

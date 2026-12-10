@@ -17,6 +17,8 @@ export default function OrderDetails() {
   if (!order) return <div className="container state-box">Loading...</div>;
 
   const a = order.shippingAddress;
+  const g = order.giftMessage || {};
+  const hasGift = g.text || g.to || g.from;
   const stepIndex = STEPS.indexOf(order.status);
   const isUpi = order.paymentMethod === "UPI_DEMO";
 
@@ -49,6 +51,15 @@ export default function OrderDetails() {
               <span />
             </div>
           ))}
+
+          {hasGift && (
+            <div className="gift-card">
+              <h3>💌 Gift message</h3>
+              {g.to && <p className="gift-to">To: {g.to}</p>}
+              {g.text && <p className="gift-text">{g.text}</p>}
+              {g.from && <p className="gift-from">With love, {g.from}</p>}
+            </div>
+          )}
         </div>
 
         <aside className="cart-summary">

@@ -323,3 +323,12 @@ img { max-width: 100%; display: block; }
 .quiz-option { padding: 16px; border: 1px solid #e8d9d9; border-radius: 14px; background: #fffaf6; font-family: inherit; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
 .quiz-option:hover { border-color: #d9788f; background: #fdf0f2; transform: translateY(-2px); }
 @media (max-width: 600px) { .quiz-options { grid-template-columns: 1fr; } }
+/* ===== Gift message ===== */
+.gift-textarea { width: 100%; padding: 12px 14px; border: 1px solid #e8d9d9; border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; box-sizing: border-box; }
+.gift-textarea:focus { outline: none; border-color: #d9788f; box-shadow: 0 0 0 3px rgba(217,120,143,0.18); }
+.gift-count { font-size: 0.75rem; opacity: 0.6; font-weight: 400; text-align: right; }
+.gift-card { background: #fdf0f2; border: 2px dashed #e8a5b0; border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+.gift-card h3 { margin: 0 0 8px; font-family: "Playfair Display", serif; }
+.gift-to { font-weight: 600; }
+.gift-text { font-style: italic; margin: 8px 0; white-space: pre-wrap; word-break: break-word; }
+.gift-from { text-align: right; color: #9a7b6c; }

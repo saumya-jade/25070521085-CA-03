@@ -7,6 +7,7 @@ import { useCart } from "../context/CartContext";
 
 const FREE_SHIPPING_ABOVE = 999;
 const SHIPPING_FEE = 49;
+const MAX_MSG = 200;
 
 export default function Checkout() {
   const { user } = useAuth();
@@ -22,11 +23,13 @@ export default function Checkout() {
     state: "",
     pincode: "",
   });
+  const [gift, setGift] = useState({ to: "", from: user?.name || "", text: "" });
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const [error, setError] = useState("");
   const [placing, setPlacing] = useState(false);
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const changeGift = (e) => setGift({ ...gift, [e.target.name]: e.target.value });
 
   const items = cart.items.filter((i) => !i.outOfStock);
   const hasOut = cart.items.some((i) => i.outOfStock);
@@ -51,7 +54,7 @@ export default function Checkout() {
     if (hasOut) return setError("Please remove out-of-stock items from your cart first.");
     setPlacing(true);
     try {
-      const d = await api.placeOrder(form, paymentMethod);
+      const d = await api.placeOrder(form, paymentMethod, gift);
       await refresh();
       navigate(`/order-confirmation/${d.order._id}`);
     } catch (err) {
@@ -92,6 +95,28 @@ export default function Checkout() {
             </label>
             <label>Pincode
               <input name="pincode" value={form.pincode} onChange={change} maxLength={6} placeholder="6-digit pincode" required />
+            </label>
+          </div>
+
+          <h2>Gift Message (optional)</h2>
+          <div className="form-grid">
+            <label>To
+              <input name="to" value={gift.to} onChange={changeGift} maxLength={60} placeholder="Receiver's name" />
+            </label>
+            <label>From
+              <input name="from" value={gift.from} onChange={changeGift} maxLength={60} placeholder="Your name" />
+            </label>
+            <label className="span2">Message
+              <textarea
+                className="gift-textarea"
+                name="text"
+                value={gift.text}
+                onChange={changeGift}
+                maxLength={MAX_MSG}
+                rows={3}
+                placeholder="Write a sweet note to be added with the gift..."
+              />
+              <span className="gift-count">{gift.text.length}/{MAX_MSG}</span>
             </label>
           </div>
 
