@@ -313,3 +313,13 @@ img { max-width: 100%; display: block; }
     linear-gradient(rgba(248, 215, 218, 0.45), rgba(230, 220, 245, 0.45)),
     url("/images/auth-bg-signup.jpeg") center / cover no-repeat;
 }
+/* ===== Gift Finder ===== */
+.quiz-card { background: #fff; border-radius: 20px; padding: 28px; max-width: 640px; margin: 0 auto; box-shadow: 0 4px 16px rgba(107,79,67,0.08); }
+.quiz-card h2 { font-family: "Playfair Display", serif; margin: 6px 0 18px; }
+.quiz-progress { height: 8px; background: #f3e6e8; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+.quiz-progress div { height: 100%; background: #d9788f; transition: width 0.3s ease; }
+.quiz-step { font-size: 0.85rem; opacity: 0.7; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.quiz-option { padding: 16px; border: 1px solid #e8d9d9; border-radius: 14px; background: #fffaf6; font-family: inherit; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+.quiz-option:hover { border-color: #d9788f; background: #fdf0f2; transform: translateY(-2px); }
+@media (max-width: 600px) { .quiz-options { grid-template-columns: 1fr; } }

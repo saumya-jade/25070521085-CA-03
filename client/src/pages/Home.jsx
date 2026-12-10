@@ -110,7 +110,17 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      <section className="section">
+        <div className="container">
+          <div className="promo">
+            <div>
+              <h2>Not sure what to gift? 🎁</h2>
+              <p>Answer 5 quick questions and we will suggest gifts that match the person, occasion and budget.</p>
+              <Link to="/gift-finder" className="btn">Take the Gift Finder quiz</Link>
+            </div>
+          </div>
+        </div>
+      </section>
       <Section title="Featured Gifts" sub="Hand-picked favourites" state={state} products={featured} />
       <Section title="Bestsellers" sub="Loved by our customers" state={state} products={bestsellers} />
 

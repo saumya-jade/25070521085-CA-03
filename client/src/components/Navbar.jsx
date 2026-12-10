@@ -31,6 +31,7 @@ export default function Navbar() {
               <NavLink to="/" end onClick={close}>Home</NavLink>
               <NavLink to="/shop" onClick={close}>Shop</NavLink>
               <NavLink to="/mystery-jars" onClick={close}>Mystery Jars</NavLink>
+              <NavLink to="/gift-finder" onClick={close}>Gift Finder</NavLink>
               <NavLink to="/orders" onClick={close}>Orders</NavLink>
               <NavLink to="/alerts" onClick={close}>
                 Alerts{backInStockCount > 0 && <span className="nav-count">{backInStockCount}</span>}

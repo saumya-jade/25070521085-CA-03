@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import MysteryJars from "./pages/MysteryJars";
+import GiftFinder from "./pages/GiftFinder";
 import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
@@ -32,6 +33,7 @@ export default function App() {
               <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
               <Route path="/shop" element={<ProtectedRoute><Shop /></ProtectedRoute>} />
               <Route path="/mystery-jars" element={<ProtectedRoute><MysteryJars /></ProtectedRoute>} />
+              <Route path="/gift-finder" element={<ProtectedRoute><GiftFinder /></ProtectedRoute>} />
               <Route path="/product/:slug" element={<ProtectedRoute><ProductDetails /></ProtectedRoute>} />
               <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
               <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
